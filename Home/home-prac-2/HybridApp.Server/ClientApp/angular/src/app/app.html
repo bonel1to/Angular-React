@@ -1,0 +1,62 @@
+<main class="shell">
+  <nav class="topbar">
+    <a class="brand" [href]="angularHomeUrl">Hybrid Hub</a>
+    <div class="switcher" aria-label="Переключение интерфейса">
+      <a [href]="reactUrl">React</a>
+      <a class="active" href="/">Angular</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">ASP.NET CORE × ANGULAR</p>
+      <h1>Один сервер.<br /><span>Два взгляда.</span></h1>
+      <p class="lead">Angular и React используют один API и общую cookie-сессию. Перейдите из одного интерфейса в другой без повторного входа.</p>
+    </div>
+    <div class="hero-mark" aria-hidden="true">A<span>+</span>R</div>
+  </section>
+
+  @if (loading) {
+    <section class="panel"><p>Проверяем сессию...</p></section>
+  } @else if (session?.isAuthenticated) {
+    <section class="panel">
+      <div class="panel-head">
+        <div><p class="label">Активная сессия</p><h2>С возвращением, {{ session.name }}</h2></div>
+        <button class="button secondary" type="button" (click)="logout()">Выйти</button>
+      </div>
+      <div class="cards">
+        @for (item of dashboard?.items; track item.title; let index = $index) {
+          <article class="info-card">
+            <span class="number">0{{ index + 1 }}</span>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.description }}</p>
+            <small>{{ item.status }}</small>
+          </article>
+        }
+      </div>
+      @if (error) {
+        <p class="error">{{ error }}</p>
+      }
+    </section>
+  } @else {
+    <section class="panel login-panel">
+      <div>
+        <p class="label">Демо-вход</p>
+        <h2>Откройте общую сессию</h2>
+        <p>Введите имя. После входа React-клиент тоже узнает вас.</p>
+      </div>
+      <form (ngSubmit)="login()">
+        <label for="name">Ваше имя</label>
+        <div class="input-row">
+          <input id="name" name="name" [(ngModel)]="name" placeholder="Например, Алекс" minlength="2" maxlength="40" required />
+          <button class="button">Войти</button>
+        </div>
+        @if (error) {
+          <p class="error">{{ error }}</p>
+        }
+      </form>
+    </section>
+  }
+
+  <footer><span>Angular client</span><span>SharedAuth · ASP.NET Core API</span></footer>
+</main>
