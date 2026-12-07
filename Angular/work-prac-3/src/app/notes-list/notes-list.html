@@ -1,0 +1,23 @@
+<section class="notes-container">
+  <h2>Список заметок</h2>
+
+  @if (isLoading) {
+    <p class="loading">Загрузка...</p>
+  }
+
+  @if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  }
+
+  @for (note of notes; track note.id) {
+    <article class="note-card">
+      <h3>{{ note.title }}</h3>
+      <p>{{ note.text }}</p>
+      <button type="button" (click)="remove(note.id)">Удалить</button>
+    </article>
+  } @empty {
+    @if (!isLoading && !errorMessage) {
+      <p>Заметок нет</p>
+    }
+  }
+</section>

@@ -1,0 +1,26 @@
+.notes-container {
+  max-width: 800px;
+}
+
+.note-card {
+  margin: 12px 0;
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.note-card h3 {
+  margin-top: 0;
+}
+
+.note-card button {
+  padding: 6px 10px;
+}
+
+.loading {
+  color: #64748b;
+}
+
+.error {
+  color: #dc2626;
+}
