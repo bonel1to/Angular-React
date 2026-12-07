@@ -1,0 +1,16 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: system-ui, sans-serif;
+  background: #f4f6fb;
+  color: #1f2937;
+}
+
+button,
+select {
+  font: inherit;
+}

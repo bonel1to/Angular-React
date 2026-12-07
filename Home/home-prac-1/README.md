@@ -1,3 +1,5 @@
-Запуск: в папке `home-prac-1` команда `npm run dev`
+## Запуск
+
+в папке `Home/home-prac-1` команда `npm run dev`
 
 
