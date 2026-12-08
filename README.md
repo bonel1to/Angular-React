@@ -1,1 +1,10 @@
-Building Web Applications Using Angular and React
+## Экзамен по Angular-React - билет 1
+
+Проект находится в папке AREX  
+
+## Запуск
+```
+cd AREX
+npm ci
+npm run dev
+```

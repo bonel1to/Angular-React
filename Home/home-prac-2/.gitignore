@@ -1,6 +1,0 @@
-**/node_modules/
-**/dist/
-**/bin/
-**/obj/
-HybridApp.Server/wwwroot/
-.DS_Store
